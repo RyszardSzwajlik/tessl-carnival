@@ -55,6 +55,10 @@ workshop/
 docs/midway.jpg           the screenshot at the top of the README
 docs/social-preview.jpg   the 1280x640 image for link previews and GitHub's social preview
 docs/jit-board-queue.md   the design for the workshop's advanced stretch
+.tessl-code-review.yml    which review lenses Tessl Code Review runs, and on which paths
+review-lenses/            the repository's own review lenses
+  review-carnival-house-rules/   checks games for house rules 1 to 3
+  review-*/               copies of the default lenses from tessl/code-review@0.5.0
 tessl-factory/skills/     sample skills for maintenance loops
 src/
   main.ts                 the router (#/play/<game-id>) and the midway's overlay
