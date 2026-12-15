@@ -9,7 +9,7 @@ Review the games under `src/games/` for house rules 1 to 3 in the root `AGENTS.m
 
 ## Scope
 
-- **Registration** Whether a game reaches the midway the way every game does: a folder `src/games/<game-id>/` whose `game.ts` default-exports its `CarnivalGame`, with an `id` matching the folder name. Watch for a change that registers a game by hand, in `src/games/index.ts` or `src/midway/`, when the folder alone is enough.
+- **Registration** Whether a game reaches the midway the way every game does: a folder `src/games/<game-id>/` whose `game.ts` default-exports its `CarnivalGame`, with an `id` matching the folder name.
 - **Scores** Whether a game reports each round's score with `recordScore(game.id, score)` from `src/carnival`, called once when a round ends. Look for a game that never reports, reports on every frame or more than once a round, reads or writes local storage itself, or keeps its own high score table.
 - **Theme** Whether a game takes its colours, fonts and sizes from `theme` and `canvasFont` in `src/carnival/theme.ts`, not from hex colours, `rgb()` or named colours, or font strings of its own.
 
@@ -23,7 +23,7 @@ Know what the code already enforces. `src/games/index.ts` throws when a `game.ts
 
 ## Threshold
 
-Report a game that breaks rule 1, 2 or 3 in a way `npm run check` does not catch: a score that is never recorded, recorded more than once a round or kept outside the scores module, a colour or font that does not come from the theme, or registration done outside the game's own folder.
+Report a game that breaks rule 1, 2 or 3 in a way `npm run check` does not catch: a score that is never recorded, recorded more than once a round or kept outside the scores module, or a colour or font that does not come from the theme.
 
 Do not report:
 
@@ -36,5 +36,5 @@ Do not report:
 ## Reporting
 
 - Name the rule, the file and line, and the value or call that breaks it.
-- State what the player or the carnival loses, and no more than that. A score kept outside `recordScore` never shows as the game's best score on its booth card. A colour or font of the game's own stops the booth matching the rest of the midway when the theme changes. Registering a game by hand works, but makes the next game's change touch shared code.
+- State what the player or the carnival loses, and no more than that. A score kept outside `recordScore` never shows as the game's best score on its booth card. A colour or font of the game's own stops the booth matching the rest of the midway when the theme changes.
 - State the fix: the `theme` key or `canvasFont` size to use, or where in the round's end to call `recordScore`.
